@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  < title>Uma coisa pra te contar</title>
+  <style>
+    body {
+      background: #111;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    .box {
+      max-width: 90%;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .yes {
+      background: #22c55e;
+      color: #000;
+    }
+    .no {
+      background: #ef4444;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box" id="content">
+  <h2>Mabi, eu preciso te contar algo</h2>
+  <button onclick="next()">Continuar</button>
+</div>
+
+<script>
+  let step = 0;
+  const content = document.getElementById("content");
+
+  function next() {
+    step++;
+
+    if (step === 1) {
+      content.innerHTML = `
+        <h2>VAI TOMAR NO SEU CU KKKKK</h2>
+        <button onclick="next()">Continuar</button>
+      `;
+    }
+
+    if (step === 2) {
+      content.innerHTML = `
+        <p>Tô brincando.</p>
+        <p>O que eu queria dizer é que eu absolutamente adoro você, você é minha pessoa favorita.</p>
+        <p>Sério, obrigado por existir.</p>
+        <button onclick="next()">Continuar</button>
+      `;
+    }
+
+    if (step === 3) {
+      content.innerHTML = `
+        <p>Me permite continuar sendo seu amigo e, no futuro, deixar eu tentar ser algo a mais seu?</p>
+        <button class="yes" onclick="yes()">Sim</button>
+        <button class="no" onclick="no()">Não</button>
+      `;
+    }
+  }
+
+  function yes() {
+    content.innerHTML = `
+      <h2>OBAAA.</h2>
+      <p>VAMO PORRA, ELA DISSE SIM KRLH.</p>
+      <p>Vlw, tô feliz.</p>
+    `;
+  }
+
+  function no() {
+    content.innerHTML = `
+      <p>Tá tudo bem. Obrigado por ser sincera 💙</p>
+    `;
+  }
+</script>
+
+</body>
+</html>
